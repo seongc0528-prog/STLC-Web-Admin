@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase'
 
 const navItems = [
   { to: '/', label: '대시보드' },
+  { to: '/live', label: '실시간 통역' },
   { to: '/popups', label: '홈 팝업' },
   { to: '/church-info', label: '예배 안내 · 오시는 길' },
   { to: '/staff', label: '섬기는 사람들' },

@@ -21,6 +21,7 @@ import { PushPage } from './pages/PushPage'
 import { ScheduledPushPage } from './pages/ScheduledPushPage'
 import { DailyVersesPage } from './pages/DailyVersesPage'
 import { PopupsPage } from './pages/PopupsPage'
+import { LivePage } from './pages/LivePage'
 
 function App() {
   return (
@@ -52,6 +53,7 @@ function App() {
         <Route path="scheduled-push" element={<ScheduledPushPage />} />
         <Route path="daily-verses" element={<DailyVersesPage />} />
         <Route path="popups" element={<PopupsPage />} />
+        <Route path="live" element={<LivePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
