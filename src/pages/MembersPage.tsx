@@ -1,3 +1,5 @@
+import { useQueryClient } from '@tanstack/react-query'
+import { PENDING_MEMBERS_KEY } from '../hooks/usePendingMembersCount'
 import { useCrud } from '../hooks/useCrud'
 
 type Profile = {
@@ -15,7 +17,16 @@ type Profile = {
 const isPending = (m: Profile) => m.role !== 'admin' && !m.approved_at
 
 export function MembersPage() {
-  const { list, update } = useCrud<Profile>('profiles')
+  const { list, update: crudUpdate } = useCrud<Profile>('profiles')
+  const queryClient = useQueryClient()
+  // 승인·취소하면 메뉴 옆 대기 인원 숫자도 바로 맞춘다
+  const update = {
+    ...crudUpdate,
+    mutate: (vars: Parameters<typeof crudUpdate.mutate>[0]) =>
+      crudUpdate.mutate(vars, {
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: PENDING_MEMBERS_KEY }),
+      }),
+  }
   // 승인 대기를 맨 위로
   const members = [...(list.data ?? [])].sort((a, b) => Number(isPending(b)) - Number(isPending(a)))
   const pendingCount = members.filter(isPending).length

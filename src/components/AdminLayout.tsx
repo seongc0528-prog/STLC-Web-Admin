@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { usePendingMembersCount } from '../hooks/usePendingMembersCount'
 import { supabase } from '../lib/supabase'
 
 const navItems = [
@@ -26,6 +27,7 @@ const navItems = [
 
 export function AdminLayout() {
   const navigate = useNavigate()
+  const { data: pendingCount = 0 } = usePendingMembersCount()
 
   async function handleSignOut() {
     await supabase.auth.signOut()
@@ -46,7 +48,17 @@ export function AdminLayout() {
                 `rounded px-3 py-2 text-sm ${isActive ? 'bg-gray-900 text-white' : 'text-gray-700 hover:bg-gray-200'}`
               }
             >
-              {item.label}
+              <span className="flex items-center justify-between gap-2">
+                {item.label}
+                {item.to === '/members' && pendingCount > 0 && (
+                  <span
+                    title={`승인 대기 ${pendingCount}명`}
+                    className="min-w-5 rounded-full bg-red-600 px-1.5 text-center text-xs font-semibold leading-5 text-white"
+                  >
+                    {pendingCount}
+                  </span>
+                )}
+              </span>
             </NavLink>
           ))}
         </nav>
