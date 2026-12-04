@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { ManuscriptPanel } from '../components/ManuscriptPanel'
 
 type Dir = 'ko-en' | 'en-ko'
 
@@ -36,7 +37,7 @@ export function LivePage() {
   }
 
   return (
-    <div className="max-w-xl">
+    <div className="max-w-2xl">
       <h2 className="mb-4 text-xl font-semibold text-gray-900">실시간 통역</h2>
 
       <div className="flex flex-wrap gap-3">
@@ -64,6 +65,8 @@ export function LivePage() {
           성도들은 <span className="font-mono">{PUBLIC_URL}</span> (주보 QR)로 자막을 봅니다.
         </li>
       </ul>
+
+      <ManuscriptPanel />
     </div>
   )
 }
