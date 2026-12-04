@@ -268,7 +268,7 @@ export function ManuscriptPanel() {
               type="file"
               accept=".txt,.docx,.hwpx,.hwp"
               onChange={(e) => pickFile(e.target.files?.[0] ?? null)}
-              className="block text-sm"
+              className="block w-full cursor-pointer rounded border border-dashed border-gray-300 p-3 text-sm text-gray-600 file:mr-3 file:cursor-pointer file:rounded file:border file:border-gray-400 file:bg-white file:px-4 file:py-2 file:font-medium file:text-gray-900 hover:file:bg-gray-100"
             />
             <p className="mt-1 text-xs text-gray-500">
               txt, docx, hwpx, hwp · 2MB까지. 암호가 걸렸거나 배포용으로 저장한 한글 파일은 읽지 못하니, 그때는
