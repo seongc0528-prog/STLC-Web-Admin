@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { ManuscriptPanel } from '../components/ManuscriptPanel'
 
-type Dir = 'ko-en' | 'en-ko'
+type Dir = 'ko-en' | 'en-ko' | 'ko-bn'
 
 const PUBLIC_URL = 'https://stlc-web.vercel.app/live'
 
@@ -55,6 +55,13 @@ export function LivePage() {
         >
           {opening === 'en-ko' ? '여는 중...' : '영→한 시작'}
         </button>
+        <button
+          onClick={() => open('ko-bn')}
+          disabled={opening !== null}
+          className="rounded border border-gray-900 px-5 py-3 text-sm font-medium text-gray-900 disabled:opacity-50"
+        >
+          {opening === 'ko-bn' ? '여는 중...' : '한→벵골어 시작'}
+        </button>
       </div>
       {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
 
@@ -63,6 +70,10 @@ export function LivePage() {
         <li>설교가 끝날 때까지 화면이 꺼지지 않게 하고, 휴대폰이면 충전기에 연결해 두세요.</li>
         <li>
           성도들은 <span className="font-mono">{PUBLIC_URL}</span> (주보 QR)로 자막을 봅니다.
+        </li>
+        <li>
+          <b>한→벵골어</b>로 열면 같은 주소에 벵골어 자막과 음성이 나옵니다(벵골어 성도 휴대폰용). 예배당 스크린의
+          한→영은 STLC 로컬 프로그램으로 띄웁니다.
         </li>
       </ul>
 
