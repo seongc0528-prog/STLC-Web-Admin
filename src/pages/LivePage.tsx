@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { ManuscriptPanel } from '../components/ManuscriptPanel'
 
-type Dir = 'ko-en' | 'en-ko' | 'ko-bn'
+type Dir = 'ko-en' | 'en-ko' | 'ko-bn' | 'ko-to'
 
 const PUBLIC_URL = 'https://stlc-web.vercel.app/live'
 
@@ -62,6 +62,13 @@ export function LivePage() {
         >
           {opening === 'ko-bn' ? '여는 중...' : '한→벵골어 시작'}
         </button>
+        <button
+          onClick={() => open('ko-to')}
+          disabled={opening !== null}
+          className="rounded border border-gray-900 px-5 py-3 text-sm font-medium text-gray-900 disabled:opacity-50"
+        >
+          {opening === 'ko-to' ? '여는 중...' : '한→통가어 시작'}
+        </button>
       </div>
       {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
 
@@ -74,6 +81,10 @@ export function LivePage() {
         <li>
           <b>한→벵골어</b>로 열면 같은 주소에 벵골어 자막과 음성이 나옵니다(벵골어 성도 휴대폰용). 예배당 스크린의
           한→영은 STLC 로컬 프로그램으로 띄웁니다.
+        </li>
+        <li>
+          <b>한→통가어</b>도 같은 주소에 통가어 자막이 나옵니다(음성은 없음). 정확도를 위해 더 느린 번역 모델을 써서
+          자막이 한→영보다 1~2초쯤 늦게 뜹니다.
         </li>
       </ul>
 
